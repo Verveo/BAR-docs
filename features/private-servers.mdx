@@ -1,0 +1,35 @@
+---
+title: "Private Servers: Manage Reserved Instances Using BAR"
+sidebarTitle: "Private Servers"
+description: "Create, join, delete, and teleport players to private reserved server instances from within your game using BAR's server management commands."
+---
+
+BAR includes a private server management system that lets admins create and manage named private server instances directly from in-game chat commands — no external tools required. Private servers are useful for hosting moderated sessions, staff meetings, or isolated environments separate from the public player pool.
+
+## Commands
+
+| Command | Usage | Permission | Description |
+|---------|-------|------------|-------------|
+| `:createserver` | `:createserver <Name>` | 2 | Creates a new private reserved server instance with the given name. |
+| `:deleteserver` | `:deleteserver <Name>` | 2 | Deletes the named private server, removing it from the active server list. |
+| `:joinserver` | `:joinserver <Name>` | 1 | Teleports you to the named private server. |
+| `:privateservers` | `:privateservers` | 1 | Lists all currently active private servers for this place. |
+| `:toreserved` | `:toreserved <User(s)> <Name>` | 2 | Teleports the specified player(s) into the named private server. |
+
+## How It Works
+
+When `:createserver` is called, BAR uses Roblox's `TeleportService:ReserveServer()` API internally to provision a new reserved server instance for the current place. The resulting reservation code and place ID are stored in the active server list (`sysTable.privateServers`) for the duration of the server session.
+
+When `:joinserver` or `:toreserved` is used, BAR calls `TeleportService:TeleportToPrivateServer()` with the stored reservation code to move the player(s) into the correct instance.
+
+<Note>
+  Private servers created by BAR are tied to the **current Place ID**. If your game has multiple places, a private server created in one place cannot be joined from a different place. Always use `:createserver` from within the correct place.
+</Note>
+
+<Info>
+  `:toreserved` is particularly useful for moving players into a controlled, moderated environment — for example, relocating a disruptive player to an isolated server for observation, or gathering staff into a private session without interrupting the public game. The command accepts standard BAR player selectors, so you can target multiple players at once.
+</Info>
+
+## Notes on Server Persistence
+
+Private server records are held **in memory** for the life of the current server session. If the server shuts down or crashes, the active private server list is cleared. Players already inside a private server instance will remain there, but the named entry will no longer appear in `:privateservers` after a server restart.

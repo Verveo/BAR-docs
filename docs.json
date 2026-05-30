@@ -1,0 +1,88 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Basic Admin Remade",
+  "theme": "almond",
+  "colors": {
+    "primary": "#eda061",
+    "light": "#939494",
+    "dark": "#2a201a"
+  },
+  "favicon": "https://media.brand.dev/0f142e03-55dc-4995-b8a7-c72daba1d012.png",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/Verveo/Basic-Admin-Remade"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/Verveo/Basic-Admin-Remade"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/main-settings",
+              "configuration/extra-settings",
+              "configuration/rank-system",
+              "configuration/group-integration"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/music-system",
+              "features/timed-notifications",
+              "features/donor-perks",
+              "features/trello-integration",
+              "features/private-servers"
+            ]
+          },
+          {
+            "group": "Plugins",
+            "pages": [
+              "plugins/overview",
+              "plugins/creating-a-plugin"
+            ]
+          },
+          {
+            "group": "Security & Support",
+            "pages": [
+              "security",
+              "faq"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Command Reference",
+        "groups": [
+          {
+            "group": "Commands",
+            "pages": [
+              "commands/overview",
+              "commands/moderation",
+              "commands/administration",
+              "commands/player-tools",
+              "commands/server-management",
+              "commands/utility"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

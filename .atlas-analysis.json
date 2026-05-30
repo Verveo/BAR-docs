@@ -1,0 +1,133 @@
+{
+  "projectType": "saas",
+  "projectName": "Basic Admin Remade",
+  "projectDescription": "A free, open-source Roblox admin system that provides moderation commands, rank management, UI customization, and extensible plugin support for game creators.",
+  "theme": "almond",
+  "primaryColor": "#eda061",
+  "lightColor": "#939494",
+  "darkColor": "#2a201a",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/main-settings",
+              "configuration/extra-settings",
+              "configuration/rank-system",
+              "configuration/group-integration"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/music-system",
+              "features/timed-notifications",
+              "features/donor-perks",
+              "features/trello-integration",
+              "features/private-servers"
+            ]
+          },
+          {
+            "group": "Plugins",
+            "pages": [
+              "plugins/overview",
+              "plugins/creating-a-plugin"
+            ]
+          },
+          {
+            "group": "Security & Support",
+            "pages": [
+              "security",
+              "faq"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Command Reference",
+        "groups": [
+          {
+            "group": "Commands",
+            "pages": [
+              "commands/overview",
+              "commands/moderation",
+              "commands/administration",
+              "commands/player-tools",
+              "commands/server-management",
+              "commands/utility"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "50+ built-in admin commands with configurable permission levels",
+    "Four-tier rank system: Moderator, Admin, Super Admin, Game Creator",
+    "Group-based rank assignment with tolerance types",
+    "Permanent ban system using Roblox Ban API or legacy datastore",
+    "Timed notifications and server-wide message popups",
+    "Built-in music system with volume and pitch controls",
+    "Anti-cheat 'This Server is Defended' popup",
+    "Donor perks system with cape unlocks",
+    "Trello integration for remote ban management",
+    "Plugin API for creating custom commands",
+    "Dex Explorer integration for Super Admins",
+    "Private server creation and management",
+    "Command confirmation for destructive actions",
+    "Display name support for targeting players",
+    "Experimental features: noclip-fly, modern font"
+  ],
+  "publicApiSurface": [
+    ":respawn / :res <User(s)>",
+    ":kick <User(s)> <Reason>",
+    ":ban / :unban <User>",
+    ":pban / :unpban <Full User>",
+    ":pbanid / :unpbanid <User ID>",
+    ":sm <Text>",
+    ":m <Text>",
+    ":pm <User(s)> <Text>",
+    ":admin / :mod / :superadmin / :unadmin <User(s)>",
+    ":slock / :unslock",
+    ":shutdown",
+    ":bring / :tp <User(s)>",
+    ":fly / :unfly <User(s)>",
+    ":speed / :ws <User(s)> <Number>",
+    ":god / :ungod <User(s)>",
+    ":ff / :unff <User(s)>",
+    ":heal <User(s)>",
+    ":jump / :sit <User(s)>",
+    ":view / :unview <User>",
+    ":refresh / :ref <User(s)>",
+    ":give <User(s)> <Item Name>",
+    ":hat <User(s)> <ID>",
+    ":gear <User(s)> <ID>",
+    ":music / :play <ID>",
+    ":time <Time>",
+    ":insert <ID>",
+    ":crash <User(s)>",
+    ":dex",
+    ":s <Code>",
+    ":name / :unname <User(s)> <Name>",
+    ":change <User(s)> <Stat>",
+    ":team <User(s)> <Team>",
+    ":createserver / :deleteserver / :joinserver <Name>",
+    ":cmds",
+    ":logs / :chatlogs / :bans / :pbans",
+    "!clean",
+    "!cape / !donate",
+    "!help (plugin example)",
+    "Plugin API: return pluginName, pluginFunction, pluginLevel, pluginPrefix, descTable"
+  ]
+}

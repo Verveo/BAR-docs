@@ -1,0 +1,75 @@
+---
+title: "Basic Admin Remade — Free, Open-Source Roblox Admin System"
+sidebarTitle: "Home"
+description: "A free, open-source Roblox admin system with 50+ commands, rank-based permissions, a plugin API, and a polished UI. Set up moderation in minutes."
+---
+
+Basic Admin Remade (BAR) is a free, open-source admin system for Roblox game creators. Built as a modern replacement for Basic Admin Essentials, it brings a polished UI, a four-tier rank system, 50+ built-in commands, and an extensible plugin API — all in one easy-to-install package.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Add Basic Admin Remade to your Roblox game in a few steps
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Configure your first admin setup and run your first commands
+  </Card>
+  <Card title="Command Reference" icon="terminal" href="/commands/overview">
+    Browse all 50+ built-in commands organized by category
+  </Card>
+  <Card title="Plugin API" icon="plug" href="/plugins/overview">
+    Extend BAR with custom commands using the plugin system
+  </Card>
+</CardGroup>
+
+## What is Basic Admin Remade?
+
+BAR gives Roblox game creators a fully-featured moderation toolkit without writing a single line of admin code. Out of the box you get:
+
+- **Rank-based permissions** — four tiers (Moderator, Admin, Super Admin, Game Creator) with per-command overrides
+- **Group integration** — automatically grant admin ranks based on Roblox group membership and rank thresholds
+- **Permanent bans** — powered by the Roblox Ban API or a legacy DataStore fallback
+- **Built-in UI** — rounded corners, configurable transparency, modern Montserrat font option
+- **Plugin system** — add any custom command without touching core files
+- **Music system, timed notifications, Trello integration**, and much more
+
+<Steps>
+  <Step title="Download BAR">
+    Grab the latest release from the [Roblox releases page](https://boopup.dev/BARDownload) or the [GitHub Releases](https://github.com/Boopup/Basic-Admin-Remade/releases).
+  </Step>
+  <Step title="Place the model in ServerScriptService">
+    Insert the BAR model into `ServerScriptService` in Roblox Studio.
+  </Step>
+  <Step title="Configure your admins and settings">
+    Open `main_script.lua` and add player IDs to the admin tables. Adjust `ExtraSettings.lua` for ranks, notifications, and features.
+  </Step>
+  <Step title="Playtest your game">
+    Press **Play** in Roblox Studio. As the game creator you are automatically owner-admined. Type `:cmds` in chat to see all available commands.
+  </Step>
+</Steps>
+
+## Key Features
+
+<CardGroup cols={3}>
+  <Card title="50+ Commands" icon="list-check" href="/commands/overview">
+    Kick, ban, fly, speed, god mode, message, teleport, and many more
+  </Card>
+  <Card title="Rank System" icon="shield" href="/configuration/rank-system">
+    Four permission tiers with per-command overrides and group-based auto-ranking
+  </Card>
+  <Card title="Permanent Bans" icon="ban" href="/commands/moderation">
+    Persistent bans stored in Roblox DataStore or the native Roblox Ban API
+  </Card>
+  <Card title="Music System" icon="music" href="/features/music-system">
+    Play, loop, and control volume/pitch of sounds server-wide
+  </Card>
+  <Card title="Plugin API" icon="code" href="/plugins/creating-a-plugin">
+    Create custom commands with a clean, minimal plugin contract
+  </Card>
+  <Card title="Trello Integration" icon="table-columns" href="/features/trello-integration">
+    Sync ban lists and admin data with a Trello board via HTTP
+  </Card>
+</CardGroup>
+
+<Note>
+  Basic Admin Remade is free forever and open source. It is maintained by [Boopup](https://boopup.dev) under the Verveo organization. Join the Discord at [discord.gg/kMDQXANppm](https://discord.gg/kMDQXANppm) for support and updates.
+</Note>

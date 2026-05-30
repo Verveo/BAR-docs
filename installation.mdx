@@ -1,0 +1,74 @@
+---
+title: "How to Install Basic Admin Remade in Roblox Studio"
+sidebarTitle: "Installation"
+description: "Step-by-step instructions to download and install Basic Admin Remade into Roblox Studio via the model file or GitHub Releases. Takes only a few minutes."
+---
+
+Installing Basic Admin Remade takes only a few minutes. The system is distributed as a Roblox model file (`.rbxm`) that you insert directly into **ServerScriptService** in Roblox Studio. Once placed, it loads automatically when the game server starts — no additional wiring required.
+
+## Requirements
+
+- **Roblox Studio** (any recent version)
+- **HttpService enabled** — required for Trello integration and the automatic version-check feature. Not needed for basic admin functionality.
+
+## Installation Steps
+
+<Steps>
+  <Step title="Download the model">
+    Grab the latest release of Basic Admin Remade from one of the official sources:
+
+    - **Direct link:** [boopup.dev/BARDownload](https://boopup.dev/BARDownload)
+    - **GitHub Releases:** [github.com/Boopup/Basic-Admin-Remade/releases](https://github.com/Boopup/Basic-Admin-Remade/releases)
+
+    Both sources provide the same up-to-date model file. The GitHub Releases page also includes changelogs for each version.
+  </Step>
+  <Step title="Open your game in Roblox Studio">
+    Launch Roblox Studio and open the game you want to add admin to. If you are starting fresh, create a new **Baseplate** experience.
+  </Step>
+  <Step title="Insert the model into ServerScriptService">
+    In the Studio **Explorer** panel, right-click **ServerScriptService** and choose **Insert from File**. Select the `.rbxm` file you downloaded.
+
+    Alternatively, drag and drop the file directly into the **ServerScriptService** node in the Explorer.
+
+    <Warning>
+      You must place the BAR model inside **ServerScriptService** and nowhere else. If you place it in Workspace, ReplicatedStorage, or any other service, it will not load correctly. The loader script inside the model will attempt to move itself to ServerScriptService at runtime, but this behavior is not guaranteed in all contexts — always place it correctly from the start.
+    </Warning>
+  </Step>
+  <Step title="Verify the Loader ID">
+    Open the `main_script` Script inside the model and confirm the `Loader ID` field at the top of the `Configuration` table reads **`9450667008`**. This is the official MainModule asset ID used to require the core system.
+
+    ```lua
+    local Configuration = {
+        ['Loader ID'] = 9450667008,
+        -- ...
+    }
+    ```
+
+    Do not change this value unless you are self-hosting a fork of the MainModule.
+  </Step>
+  <Step title="Enable HttpService (if needed)">
+    If you plan to use **Trello integration** or want the automatic **version-check** notification for Game Creator admins, you must enable HttpService:
+
+    1. In Studio, go to **Home → Game Settings → Security**
+    2. Toggle **Allow HTTP Requests** to **On**
+    3. Click **Save**
+
+    HttpService is not required for core admin commands, banning, rank assignment, or any other standard feature.
+  </Step>
+</Steps>
+
+## After Installation
+
+<Note>
+  As the creator of the game, you are **automatically owner-admined** at the Game Creator rank (level 4) the moment you join your own game. You do not need to add your own User ID to any table in the configuration — BAR detects the `game.CreatorId` automatically.
+</Note>
+
+## Verify the Install
+
+To confirm BAR is running correctly:
+
+1. Click **Play** (or **Play Here**) in Roblox Studio to start a local server session.
+2. In the in-game chat, type **`:cmds`** and press Enter.
+3. The BAR commands panel should open, showing all commands available at your rank level.
+
+If the panel does not appear, check the **Output** window in Studio for any errors related to the Loader ID or ServerScriptService placement.

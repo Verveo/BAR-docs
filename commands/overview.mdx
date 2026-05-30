@@ -1,0 +1,92 @@
+---
+title: "Command Reference Overview for Basic Admin Remade"
+sidebarTitle: "Overview"
+description: "Overview of all Basic Admin Remade commands organized by category. Learn about prefixes, permission levels, player targeting, and confirmation prompts."
+---
+
+Basic Admin Remade (BAR) includes 50+ built-in commands organized by permission level and function. All commands are entered in the Roblox chat using a configurable prefix (default `:`). Some action-style commands instead use the action prefix (default `!`). Commands are case-insensitive and support BAR's flexible player selector syntax.
+
+## Prefixes
+
+BAR uses two distinct prefixes to trigger commands:
+
+| Prefix | Default | Purpose |
+|--------|---------|---------|
+| Command Prefix | `:` | Standard admin commands (`:kick`, `:ban`, `:fly`, etc.) |
+| Action Prefix | `!` | Public or special-action commands (`!clean`, `!cape`, `!rejoin`, etc.) |
+
+Both prefixes can be changed in `main_script.lua` by setting the `Prefix` and `actionPrefix` values in the configuration table:
+
+```lua
+['Prefix'] = ':',         -- Standard command prefix
+['Action Prefix'] = '!',  -- Action command prefix
+```
+
+Only single-character prefixes are supported. If a multi-character prefix is supplied, BAR falls back to the default.
+
+## Permission Levels
+
+Every command has a minimum permission level. Players below that level cannot run the command and receive an "Invalid Permissions" error in a private message. The game owner (place creator or group owner at rank 255) is automatically granted level 4.
+
+| Level | Name | Description |
+|-------|------|-------------|
+| 0 | Public | Available to all players (when Public Commands is enabled) |
+| 1 | Moderator | Basic moderation — kick, fly, speed, server lock, messaging, etc. |
+| 2 | Admin | Extended moderation — ban, server message, btools, private servers, shutdown |
+| 3 | Super Admin | Powerful commands — grant admin to others, script execution, insert, crash |
+| 4 | Game Creator | All commands including superadmin promotion, Dex Explorer, and debugging tools — auto-granted to the game owner |
+
+Permissions are configured in `main_script.lua`:
+
+```lua
+['Admins'] = {
+    [123456789] = 'PlayerName',
+},
+['Mods'] = {
+    [987654321] = 'AnotherPlayer',
+},
+['Super Admins'] = {
+    [111111111] = 'TrustedPlayer',
+},
+```
+
+## Player Targeting
+
+Most commands accept one or more player targets. BAR provides a set of special selector keywords in addition to partial player name matching:
+
+| Selector | Description |
+|----------|-------------|
+| `me` | Targets only the command caller |
+| `all` | Targets every player in the server |
+| `others` | Targets all players except the caller |
+| `admins` | Targets players with permission level ≥ 1 |
+| `nonadmins` | Targets players with permission level 0 |
+| `team[TeamName]` | Targets all players on the named team (e.g., `teamRed`) |
+
+Partial name matching is supported — `:kick bob` will match any player whose name starts with "bob". Matching is case-insensitive.
+
+## Command Confirmation
+
+When **Command Confirmation** is enabled in `main_script.lua` (`['Command Confirmation'] = true`), certain broad-target commands — such as `:ban all` or `:kick others` — will trigger an interactive confirmation prompt before executing. The admin must confirm the action via the on-screen dialog. Both the confirmation and cancellation are recorded in the admin action logs.
+
+This setting prevents accidental mass-actions and is enabled by default.
+
+## Command Categories
+
+<CardGroup cols={2}>
+  <Card title="Moderation" icon="shield" href="/commands/moderation">
+    Kick, ban, permanent ban, server lock, and messaging commands.
+  </Card>
+  <Card title="Administration" icon="user-shield" href="/commands/administration">
+    Rank management, logs, admin lists, and in-game debugging.
+  </Card>
+  <Card title="Player Tools" icon="wand-magic-sparkles" href="/commands/player-tools">
+    Fly, speed, god mode, force field, teleport, tools, and character effects.
+  </Card>
+  <Card title="Server Management" icon="server" href="/commands/server-management">
+    Private servers, music, time of day, script execution, and countdowns.
+  </Card>
+  <Card title="Utility" icon="toolbox" href="/commands/utility">
+    Info display, notifications, team management, capes, and public commands.
+  </Card>
+</CardGroup>

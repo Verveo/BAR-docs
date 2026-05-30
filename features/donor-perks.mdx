@@ -1,0 +1,50 @@
+---
+title: "Donor Perks: Supporting BAR and Unlocking Cape Features"
+sidebarTitle: "Donor Perks"
+description: "Learn how BAR's donor perks system works, how players can unlock capes by supporting the project, and how admins can award or revoke cape access."
+---
+
+BAR includes a donor perks system that lets players who purchase a supporter donation unlock cosmetic features — primarily the ability to equip a custom cape and wear additional hats. It's the primary way players can support the BAR project while receiving an in-game reward in return.
+
+## Enabling Donor Perks
+
+The `Donor Perks` setting in `main_script.lua` controls whether the system is active in your game:
+
+```lua
+['Donor Perks'] = true, -- Gives people who purchase an admin donation the ability to cape, put hats on, etc.
+```
+
+Set this to `false` to disable donor perks entirely. When disabled, the cape and donate commands are still present but will not function.
+
+## How Players Access Donor Perks
+
+Any player — regardless of admin rank — can use the `!cape` or `!donate` commands (permission level **0**). These commands open the donor cape customization menu for players who have already purchased donor perks, or prompt an in-game purchase for those who haven't.
+
+## Commands
+
+| Command | Usage | Permission | Description |
+|---------|-------|------------|-------------|
+| `!cape` | `!cape` | 0 | Opens the cape customization menu if the player is a donor, or prompts a purchase otherwise. |
+| `!donate` | `!donate` | 0 | Alias for `!cape`. |
+| `!awardcape` | `!awardcape <User(s)>` | 4 | Grants cape access to the specified user(s). Restricted to **Game Creator** only. |
+| `!uncape` | `!uncape <User(s)>` | 3 | Removes the cape from the specified user(s). Requires **Super Admin** or above. |
+
+<Note>
+  Note that donor commands use the **action prefix** (`!`) rather than the standard admin prefix (`:`). This is intentional — donor commands are player-facing and separate from the admin command set.
+</Note>
+
+## Cape Data Storage
+
+Cape customization data (color, material, decal, transparency) is stored in Roblox DataStore under the **Datastore Key** specified in `main_script.lua`:
+
+```lua
+['Datastore Key'] = ('BAR') -- What cape data, ban data, etc. is stored under. Changing will wipe it.
+```
+
+Changing the `Datastore Key` value will cause BAR to start with a fresh DataStore, which **wipes all existing cape and ban data**. Only change this key if you intentionally want to reset stored data.
+
+<Note>
+  The donor product ID used by BAR is `9761068977` (the `donorID` value in `MainModule.lua`). **Do not change this value.** It is the only official way to support the BAR team and is how the development team receives revenue. Replacing it with another product ID breaks the intended support flow.
+</Note>
+
+
